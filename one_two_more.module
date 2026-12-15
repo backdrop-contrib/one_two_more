@@ -103,7 +103,8 @@ function one_two_more_field_formatter_view($entity_type, $entity, $field, $insta
 
   // More.
   else if (count($items) > 2 && (is_object($entity)) && $display['settings']['link']) {
-    $more_link = l(t('more'), entity_uri($entity->type, $entity));
+    $uri = entity_uri($entity_type, $entity);
+    $more_link = l(t('more'), $uri['path'], $uri['options']);
     $output = implode(', ', $output_items) . t(' & !more', array('!more' => $more_link));
   }
   else if (count($items) > 2) {
